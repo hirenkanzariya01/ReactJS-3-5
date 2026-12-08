@@ -133,7 +133,7 @@ function App() {
   return (
     <div>
       <h1>{name}</h1>
-      <p>Total Marks :- {t_m}</p>
+      <p className="">Total Marks :- {t_m}</p>
       <p>Avg Marks :- {A_M}</p>
       <button onClick={() => { student_data("rajat", 10, 20, 30) }}>Result</button>
 
