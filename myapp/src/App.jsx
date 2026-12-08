@@ -95,9 +95,9 @@
 
 
 
-import React from "react";
+import React, { useEffect } from "react";
 import { useState } from "react";
-
+import A from "./A";
 function App() {
   // Task: Create a function that accepts a student's name and any number of marks.
   //   Requirements:
@@ -110,9 +110,11 @@ function App() {
   const [name, setName] = useState()
   const [t_m, setT_m] = useState()
   const [A_M, setA_M] = useState()
-  
+  const [dispa, setDisa] = useState()
   function student_data(n, ...marks) {
+
     setName(n)
+    setDisa(true)
     let total_marks = 0;
     let count = 0
     for (let m of marks) {
@@ -123,6 +125,10 @@ function App() {
     setA_M(total_marks / count)
   }
 
+  useEffect(() => {
+    console.log('a is call ')
+  }, [dispa])
+
 
   return (
     <div>
@@ -130,8 +136,12 @@ function App() {
       <p>Total Marks :- {t_m}</p>
       <p>Avg Marks :- {A_M}</p>
       <button onClick={() => { student_data("rajat", 10, 20, 30) }}>Result</button>
+
+      {
+        dispa ? <A /> : null
+      }
     </div>
   )
-
 }
+
 export default App;
