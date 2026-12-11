@@ -39,7 +39,6 @@ function Form() {
     return (
         <>
             <h1>Form</h1>
-
             <form action="" onSubmit={handleSubmit}>
                 <label htmlFor="" >Name </label>
                 <input type="text" name="name" placeholder="Enter Name " onChange={(e) => { handleChange(e) }} value={data.name} />
