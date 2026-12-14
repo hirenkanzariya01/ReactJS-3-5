@@ -8,7 +8,9 @@ function Form() {
         name: "",
         email: "",
         password: "",
-        number: ""
+        number: "",
+        gender: '',
+        city: ''
     })
 
     const [updateIndex, setUpdateIndex] = useState()
@@ -39,7 +41,9 @@ function Form() {
             name: "",
             password: "",
             email: "",
-            number: ""
+            number: "",
+            gender: '',
+            city: ''
         })
         localStorage.setItem("UserData", JSON.stringify(updated_data))
     }
@@ -70,21 +74,39 @@ function Form() {
             <div className="Form_container">
                 <form action="" onSubmit={handleSubmit} className="form">
                     <label htmlFor="" >Name </label>   <br />
-                    <input type="text" name="name" placeholder="Enter Name " onChange={(e) => { handleChange(e) }} value={data.name} />
+                    <input className="input_box" type="text" name="name" placeholder="Enter Name " onChange={(e) => { handleChange(e) }} value={data.name} />
                     <br />
                     <label htmlFor="">Email </label>   <br />
-                    <input type="text" name="email" placeholder="Enter Email " onChange={(e) => { handleChange(e) }} value={data.email} />
+                    <input className="input_box" type="text" name="email" placeholder="Enter Email " onChange={(e) => { handleChange(e) }} value={data.email} />
                     <br />
                     <label htmlFor="">Password </label>   <br />
-                    <input type="password" name="password" placeholder="Enter Password " onChange={(e) => { handleChange(e) }} value={data.password} />
+                    <input className="input_box" type="password" name="password" placeholder="Enter Password " onChange={(e) => { handleChange(e) }} value={data.password} />
                     <br />
                     <label htmlFor="">Mobile Number </label>   <br />
-                    <input type="text" name="number" placeholder="Enter Mobile Number " onChange={(e) => { handleChange(e) }} value={data.number} />
+                    <input className="input_box" type="text" name="number" placeholder="Enter Mobile Number " onChange={(e) => { handleChange(e) }} value={data.number} />
                     <br />
+                    <label htmlFor="">Gender</label>
+
+                    <br />
+                    <input type="radio" name="gender" id="male" value="Male" onChange={(e) => { handleChange(e) }} checked={data.gender == "Male"} /><label htmlFor="male"> Male</label>
+                    <br />
+                    <input type="radio" name="gender" id="female" value="Female" onChange={(e) => { handleChange(e) }} checked={data.gender == 'Female'} /><label htmlFor="female" > Female</label>
+                    <br />
+
+                    <div style={{ marginTop: '10px' }}>
+                        <label htmlFor="" className="citylabel" >Select City </label>
+                        <select className="select" name="city" onChange={(e) => { handleChange(e) }}>
+                            <option value="" disabled selected>Choose City</option>
+                            <option value="Rajkot">Rajkot</option>
+                            <option value="Surat">Surat</option>
+                            <option value="Ahamdabad">Ahamdabad</option>
+                            <option value="Surendranagar">Surendranagar</option>
+                            <option value="Bhavnagar">Bhavnagar</option>
+                        </select>
+
+                    </div>
                     <div className="btn">
-
                         <button type="submit">Submit</button>
-
                     </div>
                 </form>
             </div>
@@ -95,9 +117,11 @@ function Form() {
                     users?.map((user, index) => {
                         return (
                             <div className="card" key={index}>
-                                <p className="data">{user.name}</p>
-                                <p className="data">{user.email}</p>
-                                <p className="data"> {user.number}</p>
+                                <p className="data">Name :- {user.name}</p>
+                                <p className="data">Email :- {user.email}</p>
+                                <p className="data">Number :- {user.number}</p>
+                                <p className="data">Gender :- {user.gender}</p>
+                                <p className="data">City :- {user.city}</p>
                                 <button onClick={() => { handleUpdate(index) }}>Update</button>
                                 <button onClick={() => { handleDelete(index) }}>Delete</button>
                             </div>
