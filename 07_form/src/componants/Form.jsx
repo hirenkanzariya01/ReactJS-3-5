@@ -23,11 +23,11 @@ function Form() {
         e.preventDefault()
         let updated_data;
         if (updateIndex != null) {
-            let n_d =[...users[updateIndex], users[updateIndex]]
-            console.log("---",n_d)
-            // updated_data = [...users,
+            updated_data = [...users]
+            console.log('-----', updated_data)
+            updated_data[updateIndex] = data
             setUsers(updated_data)
-            console.log(updated_data)
+            setUpdateIndex(null)
         }
         else {
             updated_data = [...users, data]
@@ -55,14 +55,13 @@ function Form() {
     }
 
     const handleUpdate = (i) => {
-        console.log(users[i])
         setData(users[i])
         setUpdateIndex(i)
     }
 
     useEffect(() => {
-        // const dataFrom_local = localStorage.getItem('UserData')
-        // setUsers(JSON.parse(dataFrom_local))
+        const dataFrom_local = localStorage.getItem('UserData')
+        setUsers(JSON.parse(dataFrom_local))
     }, [])
 
     return (
@@ -95,7 +94,7 @@ function Form() {
                 {
                     users?.map((user, index) => {
                         return (
-                            <div className="card">
+                            <div className="card" key={index}>
                                 <p className="data">{user.name}</p>
                                 <p className="data">{user.email}</p>
                                 <p className="data"> {user.number}</p>
