@@ -15,6 +15,14 @@ function Form() {
     })
 
     const [updateIndex, setUpdateIndex] = useState()
+    const [nameErr, setNameErr] = useState(false)
+    const [emailErr, setEmailErr] = useState(false)
+    const [genderErr, setGenderErr] = useState(false)
+    const [numberErr, setNumberErr] = useState(false)
+    const [passErr, setPassErr] = useState(false)
+    const [cityErr, setCityErr] = useState(false)
+    const [hobbiesErr, setHobbiesErr] = useState(false)
+
 
     const handleChange = (e) => {
         setData({
@@ -24,6 +32,57 @@ function Form() {
 
     const handleSubmit = (e) => {
         e.preventDefault()
+        if (data.name == "") {
+            setNameErr(true)
+            return
+        }
+        else {
+            setNameErr(false)
+        }
+        if (data.email == "") {
+            setEmailErr(true)
+            return
+        }
+        else {
+            setEmailErr(false)
+        }
+        if (data.gender == "") {
+            setGenderErr(true)
+            return
+        }
+        else {
+            setGenderErr(false)
+        }
+        if (data.number == "") {
+            setNumberErr(true)
+            return
+        }
+        else {
+            setNumberErr(false)
+        }
+        if (data.password == "") {
+            setPassErr(true)
+            return
+        }
+        else {
+            setPassErr(false)
+        }
+        if (data.city == "") {
+            setCityErr(true)
+            return
+        }
+        else {
+            setCityErr(false)
+        }
+        if (data.hobbies == []) {
+            setHobbiesErr(true)
+            return
+        }
+        else {
+            setHobbiesErr(false)
+        }
+
+
         let updated_data;
         if (updateIndex != null) {
             updated_data = [...users]
@@ -91,15 +150,19 @@ function Form() {
                 <form action="" onSubmit={handleSubmit} className="form">
                     <label htmlFor="" >Name </label>   <br />
                     <input className="input_box" type="text" name="name" placeholder="Enter Name " onChange={(e) => { handleChange(e) }} value={data.name} />
+                    {nameErr ? <p className="err">Name is Required</p> : null}
                     <br />
                     <label htmlFor="">Email </label>   <br />
                     <input className="input_box" type="text" name="email" placeholder="Enter Email " onChange={(e) => { handleChange(e) }} value={data.email} />
+                    {emailErr ? <p className="err">Email is Required</p> : null}
                     <br />
                     <label htmlFor="">Password </label>   <br />
                     <input className="input_box" type="password" name="password" placeholder="Enter Password " onChange={(e) => { handleChange(e) }} value={data.password} />
+                    {passErr ? <p className="err">Password is Required</p> : null}
                     <br />
                     <label htmlFor="">Mobile Number </label>   <br />
                     <input className="input_box" type="text" name="number" placeholder="Enter Mobile Number " onChange={(e) => { handleChange(e) }} value={data.number} />
+                    {numberErr ? <p className="err">Mobile number is Required</p> : null}
                     <br />
                     <label htmlFor="">Gender</label>
 
@@ -107,6 +170,7 @@ function Form() {
                     <input type="radio" name="gender" id="male" value="Male" onChange={(e) => { handleChange(e) }} checked={data.gender == "Male"} /><label htmlFor="male"> Male</label>
                     <br />
                     <input type="radio" name="gender" id="female" value="Female" onChange={(e) => { handleChange(e) }} checked={data.gender == 'Female'} /><label htmlFor="female" > Female</label>
+                    {genderErr ? <p className="err">Gender is Required</p> : null}
                     <br />
 
                     <div style={{ marginTop: '10px' }}>
@@ -119,6 +183,7 @@ function Form() {
                             <option value="Surendranagar">Surendranagar</option>
                             <option value="Bhavnagar">Bhavnagar</option>
                         </select>
+                        {cityErr ? <p className="err">City is Required</p> : null}
                     </div>
 
                     <div className="hobbies">
@@ -128,6 +193,7 @@ function Form() {
                         <input type="checkbox" value="movie" name="hobbies" onChange={handleCheckbox} /> Movie
                         <input type="checkbox" value="gamming" name="hobbies" onChange={handleCheckbox} /> Gamming
                         <input type="checkbox" value="coding" name="hobbies" onChange={handleCheckbox} /> Coding
+                        {hobbiesErr ? <p className="err">Hobbies is Required</p> : null}
                     </div>
                     <div className="btn">
                         <button type="submit">Submit</button>

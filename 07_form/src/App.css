@@ -27,7 +27,7 @@
         border: none;
         outline: none;
         padding: 5px 10px;
-        margin-bottom: 10px;
+        /* margin-bottom: 10px; */
     }
 
     .btn {
@@ -83,4 +83,8 @@
 
 .hobbies{
     margin: 10px 0;
+}
+.err{
+    color: red;
+    font-size: 14px;
 }
