@@ -10,7 +10,8 @@ function Form() {
         password: "",
         number: "",
         gender: '',
-        city: ''
+        city: '',
+        hobbies: []
     })
 
     const [updateIndex, setUpdateIndex] = useState()
@@ -26,7 +27,6 @@ function Form() {
         let updated_data;
         if (updateIndex != null) {
             updated_data = [...users]
-            console.log('-----', updated_data)
             updated_data[updateIndex] = data
             setUsers(updated_data)
             setUpdateIndex(null)
@@ -62,6 +62,22 @@ function Form() {
         setData(users[i])
         setUpdateIndex(i)
     }
+    const handleCheckbox = (e) => {
+
+        if (e.target.checked) {
+            setData({
+                ...data,
+                hobbies: [...data.hobbies, e.target.value]
+            })
+        }
+        else {
+            console.log(e.target.value)
+            setData({
+                ...data,
+                hobbies: data.hobbies.filter((a) => a != e.target.value)
+            })
+        }
+    }
 
     useEffect(() => {
         const dataFrom_local = localStorage.getItem('UserData')
@@ -95,7 +111,7 @@ function Form() {
 
                     <div style={{ marginTop: '10px' }}>
                         <label htmlFor="" className="citylabel" >Select City </label>
-                        <select className="select" name="city" onChange={(e) => { handleChange(e) }}>
+                        <select className="select" name="city" onChange={(e) => { handleChange(e) }} value={data.city}>
                             <option value="" disabled selected>Choose City</option>
                             <option value="Rajkot">Rajkot</option>
                             <option value="Surat">Surat</option>
@@ -103,7 +119,15 @@ function Form() {
                             <option value="Surendranagar">Surendranagar</option>
                             <option value="Bhavnagar">Bhavnagar</option>
                         </select>
+                    </div>
 
+                    <div className="hobbies">
+                        <label htmlFor="">Hobbies</label><br />
+
+                        <input type="checkbox" value="drawing" name="hobbies" onChange={handleCheckbox} /> Drawing
+                        <input type="checkbox" value="movie" name="hobbies" onChange={handleCheckbox} /> Movie
+                        <input type="checkbox" value="gamming" name="hobbies" onChange={handleCheckbox} /> Gamming
+                        <input type="checkbox" value="coding" name="hobbies" onChange={handleCheckbox} /> Coding
                     </div>
                     <div className="btn">
                         <button type="submit">Submit</button>
@@ -122,6 +146,7 @@ function Form() {
                                 <p className="data">Number :- {user.number}</p>
                                 <p className="data">Gender :- {user.gender}</p>
                                 <p className="data">City :- {user.city}</p>
+                                <p className="data">Hobbies :- {user.hobbies?.join(" | ")}</p>
                                 <button onClick={() => { handleUpdate(index) }}>Update</button>
                                 <button onClick={() => { handleDelete(index) }}>Delete</button>
                             </div>
