@@ -26,6 +26,8 @@ function Form() {
     const [search, setSearch] = useState('')
     const [sortValue, setSortValue] = useState('')
 
+
+
     const handleChange = (e) => {
         setData({
             ...data, [e.target.name]: e.target.value
@@ -141,7 +143,7 @@ function Form() {
         }
     }
 
-    let filterData = users.filter((user) => { return user.name.toLowerCase().includes(search.toLowerCase()) || user.email.toLowerCase().includes(search.toLowerCase()) })
+    let filterData = users.map((u, index) => { return { ...u, customIndex: index } }).filter((user) => { return user.name.toLowerCase().includes(search.toLowerCase()) || user.email.toLowerCase().includes(search.toLowerCase()) })
     filterData.sort((a, b) => {
         if (sortValue == "asc") {
             return a?.name?.localeCompare(b?.name)
@@ -152,6 +154,21 @@ function Form() {
     })
 
 
+    console.log("Filter Data --- ", filterData)
+    const total_record = filterData.length
+    const [record_parPage, setRecordParPage] = useState(6)
+    const total_page = Math.ceil(total_record / record_parPage)
+    const [currentPage, setCurrentPage] = useState(1)
+    let ending_index = currentPage * record_parPage
+    let starting_index = ending_index - record_parPage
+
+    let result = filterData.slice(starting_index, ending_index)
+
+    let btn = []
+    for (let i = 0; i < total_page; i++) {
+        btn.push(i + 1)
+    }
+    console.log(btn)
 
     useEffect(() => {
         const dataFrom_local = localStorage.getItem('UserData')
@@ -229,7 +246,7 @@ function Form() {
                 <div className="card_container">
 
                     {
-                        filterData?.map((user, index) => {
+                        result?.map((user, index) => {
                             return (
                                 <div className="card" key={index}>
                                     <p className="data">Name :- {user.name}</p>
@@ -238,12 +255,24 @@ function Form() {
                                     <p className="data">Gender :- {user.gender}</p>
                                     <p className="data">City :- {user.city}</p>
                                     <p className="data">Hobbies :- {user.hobbies?.join(" | ")}</p>
-                                    <button onClick={() => { handleUpdate(index) }}>Update</button>
-                                    <button onClick={() => { handleDelete(index) }}>Delete</button>
+                                    <button onClick={() => { handleUpdate(user.customIndex) }}>Update</button>
+                                    <button onClick={() => { handleDelete(user.customIndex) }}>Delete</button>
                                 </div>
                             )
                         })
                     }
+                </div>
+
+                <div className="pagination">
+                    <button onClick={() => { setCurrentPage(currentPage - 1) }} disabled={currentPage == 1}>Previous</button>
+
+                    {btn.map((e) => {
+                        return (
+                            <button onClick={() => { setCurrentPage(e) }} className={currentPage == e ? "ac" : "dis"} >{e}</button>
+                        )
+                    })}
+
+                    <button onClick={() => { setCurrentPage(currentPage + 1) }} disabled={currentPage == total_page}>Next</button>
                 </div>
 
             </div>
