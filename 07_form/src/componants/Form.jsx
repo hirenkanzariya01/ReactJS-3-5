@@ -23,6 +23,8 @@ function Form() {
     const [cityErr, setCityErr] = useState(false)
     const [hobbiesErr, setHobbiesErr] = useState(false)
 
+    const [search, setSearch] = useState('')
+    const [sortValue, setSortValue] = useState('')
 
     const handleChange = (e) => {
         setData({
@@ -74,7 +76,7 @@ function Form() {
         else {
             setCityErr(false)
         }
-        if (data.hobbies == []) {
+        if (data?.hobbies == []) {
             setHobbiesErr(true)
             return
         }
@@ -102,7 +104,8 @@ function Form() {
             email: "",
             number: "",
             gender: '',
-            city: ''
+            city: '',
+            hobbies: []
         })
         localStorage.setItem("UserData", JSON.stringify(updated_data))
     }
@@ -126,17 +129,29 @@ function Form() {
         if (e.target.checked) {
             setData({
                 ...data,
-                hobbies: [...data.hobbies, e.target.value]
+                hobbies: [...data?.hobbies, e.target.value]
             })
         }
         else {
             console.log(e.target.value)
             setData({
                 ...data,
-                hobbies: data.hobbies.filter((a) => a != e.target.value)
+                hobbies: data?.hobbies.filter((a) => a != e.target.value)
             })
         }
     }
+
+    let filterData = users.filter((user) => { return user.name.toLowerCase().includes(search.toLowerCase()) || user.email.toLowerCase().includes(search.toLowerCase()) })
+    filterData.sort((a, b) => {
+        if (sortValue == "asc") {
+            return a?.name?.localeCompare(b?.name)
+        }
+        else if (sortValue == 'desc') {
+            return b?.name?.localeCompare(a?.name)
+        }
+    })
+
+
 
     useEffect(() => {
         const dataFrom_local = localStorage.getItem('UserData')
@@ -188,11 +203,10 @@ function Form() {
 
                     <div className="hobbies">
                         <label htmlFor="">Hobbies</label><br />
-
-                        <input type="checkbox" value="drawing" name="hobbies" onChange={handleCheckbox} /> Drawing
-                        <input type="checkbox" value="movie" name="hobbies" onChange={handleCheckbox} /> Movie
-                        <input type="checkbox" value="gamming" name="hobbies" onChange={handleCheckbox} /> Gamming
-                        <input type="checkbox" value="coding" name="hobbies" onChange={handleCheckbox} /> Coding
+                        <input type="checkbox" value="drawing" name="hobbies" onChange={handleCheckbox} checked={data.hobbies.includes('drawing')} /> Drawing
+                        <input type="checkbox" value="movie" name="hobbies" onChange={handleCheckbox} checked={data.hobbies.includes('movie')} /> Movie
+                        <input type="checkbox" value="gamming" name="hobbies" onChange={handleCheckbox} checked={data.hobbies.includes('gamming')} /> Gamming
+                        <input type="checkbox" value="coding" name="hobbies" onChange={handleCheckbox} checked={data.hobbies.includes('coding')} /> Coding
                         {hobbiesErr ? <p className="err">Hobbies is Required</p> : null}
                     </div>
                     <div className="btn">
@@ -200,27 +214,39 @@ function Form() {
                     </div>
                 </form>
             </div>
-            <h1>Users List</h1>
-            <div className="card_container">
 
-                {
-                    users?.map((user, index) => {
-                        return (
-                            <div className="card" key={index}>
-                                <p className="data">Name :- {user.name}</p>
-                                <p className="data">Email :- {user.email}</p>
-                                <p className="data">Number :- {user.number}</p>
-                                <p className="data">Gender :- {user.gender}</p>
-                                <p className="data">City :- {user.city}</p>
-                                <p className="data">Hobbies :- {user.hobbies?.join(" | ")}</p>
-                                <button onClick={() => { handleUpdate(index) }}>Update</button>
-                                <button onClick={() => { handleDelete(index) }}>Delete</button>
-                            </div>
-                        )
-                    })
-                }
+            <div>
+                <input type="text" placeholder="Search Here." className="searchBox" onChange={(e) => { setSearch(e.target.value) }} />
+                <select onChange={(e) => { setSortValue(e.target.value) }}>
+                    <option value="">Default</option>
+                    <option value="asc">A-Z</option>
+                    <option value="desc">Z-A</option>
+                </select>
             </div>
 
+            <div style={{ marginLeft: '50px' }}>
+                <h1>Users List</h1>
+                <div className="card_container">
+
+                    {
+                        filterData?.map((user, index) => {
+                            return (
+                                <div className="card" key={index}>
+                                    <p className="data">Name :- {user.name}</p>
+                                    <p className="data">Email :- {user.email}</p>
+                                    <p className="data">Number :- {user.number}</p>
+                                    <p className="data">Gender :- {user.gender}</p>
+                                    <p className="data">City :- {user.city}</p>
+                                    <p className="data">Hobbies :- {user.hobbies?.join(" | ")}</p>
+                                    <button onClick={() => { handleUpdate(index) }}>Update</button>
+                                    <button onClick={() => { handleDelete(index) }}>Delete</button>
+                                </div>
+                            )
+                        })
+                    }
+                </div>
+
+            </div>
         </div>
     )
 }

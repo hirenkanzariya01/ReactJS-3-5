@@ -66,8 +66,6 @@
     border-radius: 10px;
     margin: 10px;
 }
-.citylabel{
-}
 
 .card_container {
 
@@ -81,10 +79,64 @@
     }
 }
 
-.hobbies{
+.hobbies {
     margin: 10px 0;
 }
-.err{
+
+.err {
     color: red;
     font-size: 14px;
+}
+
+.searchBox {
+    margin-left: 50px;
+    margin-top: 100px;
+    width: 350px;
+    border: none;
+    outline: none;
+    padding: 8px 10px;
+    background-color: rgb(185, 185, 255);
+}
+
+.searchBox {
+    width: 300px;
+    padding: 12px 15px;
+    margin: 40px 10px 25px 50px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    background-color: white;
+    font-size: 15px;
+    transition: 0.3s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.searchBox:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 6px rgba(99, 102, 241, 0.3);
+}
+
+.searchBox::placeholder {
+    color: #999;
+}
+
+/* Sort Dropdown */
+
+.maindiv>div>select {
+    width: 150px;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    background-color: white;
+    font-size: 15px;
+    color: #444;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.maindiv>div>select:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 6px rgba(99, 102, 241, 0.3);
 }
