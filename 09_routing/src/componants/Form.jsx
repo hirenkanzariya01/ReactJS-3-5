@@ -25,12 +25,31 @@ function Form() {
         })
     }
 
+    const handleCheckbox = (e) => {
+        let checked = e.target.checked
+        let value = e.target.value
+
+        setData({
+            ...data,
+            hobbies: checked ? [...data.hobbies, value] : data.hobbies.filter((e) => { return e != value })
+        })
+
+    }
+
     const handleSubmit = (e) => {
         e.preventDefault()
         console.log('Form Submit successfully')
-        console.log(data)
+        console.log("data=--", data)
+        setData({
+            name: "",
+            email: "",
+            password: "",
+            number: "",
+            gender: "",
+            city: "",
+            hobbies: []
+        })
     }
-
 
 
     return (
@@ -45,30 +64,30 @@ function Form() {
                         <form onSubmit={handleSubmit}>
                             <div className="name pt-3">
                                 <label htmlFor="" className="form-label">Name</label>
-                                <input type="text" name="name" id="" className="form-control" placeholder="Enter Name" onChange={(e) => handleChange(e)} />
+                                <input type="text" name="name" id="" className="form-control" placeholder="Enter Name" onChange={(e) => handleChange(e)} value={data.name} />
                             </div>
 
                             <div className="email pt-3  ">
                                 <label htmlFor="" className="form-label">Email </label>
-                                <input type="text" name="email" id="" className="form-control" placeholder="Enter Email" onChange={(e) => handleChange(e)} />
+                                <input type="text" name="email" id="" className="form-control" placeholder="Enter Email" onChange={(e) => handleChange(e)} value={data.email} />
                             </div>
 
                             <div className="Password pt-3">
                                 <label htmlFor="" className="form-label">Password</label>
-                                <input type="password" name="password" id="" className="form-control" placeholder="Enter Password" onChange={(e) => handleChange(e)} />
+                                <input type="password" name="password" id="" className="form-control" placeholder="Enter Password" onChange={(e) => handleChange(e)} value={data.password} />
                             </div>
 
                             <div className="Number pt-3">
                                 <label htmlFor="" className="form-label">Number </label>
-                                <input type="text" name="number" id="" className="form-control" placeholder="Enter Number" onChange={(e) => handleChange(e)} />
+                                <input type="text" name="number" id="" className="form-control" placeholder="Enter Number" onChange={(e) => handleChange(e)} value={data.number} />
                             </div>
                             <div className="Gender pt-3">
                                 <label className="form-label">Gender </label><br></br >
                                 <div className="ps-4">
-                                    <input type="radio" name="gender" id="male" className="me-2 form-check-input" onChange={(e) => handleChange(e)} />
+                                    <input type="radio" name="gender" id="male" className="me-2 form-check-input" onChange={(e) => handleChange(e)} value="male" checked={data.gender == "male"} />
                                     <label htmlFor="male" className="form-label">Male </label>
                                     <br></br>
-                                    <input type="radio" name="gender" id="female" className="me-2 form-check-input" onChange={(e) => handleChange(e)} />
+                                    <input type="radio" name="gender" id="female" className="me-2 form-check-input" onChange={(e) => handleChange(e)} value="female" checked={data.gender == "female"} />
                                     <label htmlFor="female" className="form-label" >Female </label>
                                 </div>
                             </div>
@@ -79,10 +98,8 @@ function Form() {
                                     hobbits_list.map((h) => {
                                         return (
                                             <div className="ps-4" key={h} >
-
-                                                <input type="checkbox" className="form-check-input me-2" />
+                                                <input type="checkbox" className="form-check-input me-2" value={h} onChange={(e) => handleCheckbox(e)} checked={data.hobbies.includes(h)} />
                                                 <label>{h}</label><br></br>
-
                                             </div>
                                         )
                                     })
@@ -91,7 +108,7 @@ function Form() {
                             </div>
 
                             <div className="mt-3">
-                                <select name="city" id="" className="form-select" onChange={(e) => handleChange(e)}>
+                                <select name="city" id="" className="form-select" onChange={(e) => handleChange(e)} value={data.city}>
                                     {
                                         city_list.map((c) => {
                                             return (
