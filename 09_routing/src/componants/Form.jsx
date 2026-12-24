@@ -15,6 +15,44 @@ function Form() {
         hobbies: []
     })
 
+    const [error, setError] = useState()
+
+    const validate = () => {
+        let err = {}
+
+        if (data.name == "") {
+            err.name = "Name is Required."
+        }
+        if (data.email == "") {
+            err.email = "Email is Required."
+        }
+
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) {
+            err.email = "Please Provide Valid Email."
+        }
+        if (data.password == "") {
+            err.password = "Password is required"
+        }
+        else if (data.password.length < 6) {
+            err.password = "please Provide Min 6 Char Password"
+        }
+        if (data.number == "") {
+            err.number = "Number is required"
+        }
+        if (data.gender == "") {
+            err.gender = "gender is required"
+        }
+        if (data.city == "") {
+            err.city = "city is required"
+        }
+        if (data.hobbies.length == 0) {
+            err.hobbies = "Hobbies is required"
+        }
+
+        setError(err)
+        return Object.keys(err).length == 0
+    }
+
 
     const handleChange = (e) => {
         let val_name = e.target.name
@@ -38,18 +76,26 @@ function Form() {
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        console.log('Form Submit successfully')
-        console.log("data=--", data)
-        setData({
-            name: "",
-            email: "",
-            password: "",
-            number: "",
-            gender: "",
-            city: "",
-            hobbies: []
-        })
+        if (validate()) {
+            console.log("data=--", data)
+
+            localStorage.setItem('users', JSON.stringify(data))
+            console.log('Form Submit Successfully , data store in local storage ')
+            setData({
+                name: "",
+                email: "",
+                password: "",
+                number: "",
+                gender: "",
+                city: "",
+                hobbies: []
+            })
+        }
+        else {
+            console.log('Please Fill All Fields ')
+        }
     }
+
 
 
     return (
@@ -65,21 +111,25 @@ function Form() {
                             <div className="name pt-3">
                                 <label htmlFor="" className="form-label">Name</label>
                                 <input type="text" name="name" id="" className="form-control" placeholder="Enter Name" onChange={(e) => handleChange(e)} value={data.name} />
+                                <small className="text-danger ps-2">{error?.name} </small>
                             </div>
 
                             <div className="email pt-3  ">
                                 <label htmlFor="" className="form-label">Email </label>
                                 <input type="text" name="email" id="" className="form-control" placeholder="Enter Email" onChange={(e) => handleChange(e)} value={data.email} />
+                                <small className="text-danger ps-2">{error?.email} </small>
                             </div>
 
                             <div className="Password pt-3">
                                 <label htmlFor="" className="form-label">Password</label>
                                 <input type="password" name="password" id="" className="form-control" placeholder="Enter Password" onChange={(e) => handleChange(e)} value={data.password} />
+                                <small className="text-danger ps-2">{error?.password} </small>
                             </div>
 
                             <div className="Number pt-3">
                                 <label htmlFor="" className="form-label">Number </label>
                                 <input type="text" name="number" id="" className="form-control" placeholder="Enter Number" onChange={(e) => handleChange(e)} value={data.number} />
+                                <small className="text-danger ps-2">{error?.number} </small>
                             </div>
                             <div className="Gender pt-3">
                                 <label className="form-label">Gender </label><br></br >
@@ -89,6 +139,8 @@ function Form() {
                                     <br></br>
                                     <input type="radio" name="gender" id="female" className="me-2 form-check-input" onChange={(e) => handleChange(e)} value="female" checked={data.gender == "female"} />
                                     <label htmlFor="female" className="form-label" >Female </label>
+                                    <small className="text-danger ps-2">{error?.gender} </small>
+
                                 </div>
                             </div>
 
@@ -104,6 +156,7 @@ function Form() {
                                         )
                                     })
                                 }
+                                <small className="text-danger ps-2">{error?.hobbies} </small>
 
                             </div>
 
@@ -117,6 +170,8 @@ function Form() {
                                         })
                                     }
                                 </select>
+                                <small className="text-danger ps-2">{error?.city} </small>
+
                             </div>
                             <div className="mt-3">
                                 <button type="submit" className="btn btn-primary w-100 ">Submit</button>
