@@ -1,9 +1,13 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 
 function Form() {
 
     let hobbits_list = ["Cricket", "Chess", "Movie", "Sleeping", "coding"]
     let city_list = ["Rajkot", "Bhavnagar", "surat", 'Bhuj']
+
+    let navigate = useNavigate()
 
     const [data, setData] = useState({
         name: "",
@@ -78,9 +82,10 @@ function Form() {
         e.preventDefault()
         if (validate()) {
             console.log("data=--", data)
-
-            localStorage.setItem('users', JSON.stringify(data))
-            console.log('Form Submit Successfully , data store in local storage ')
+            let existingUsers = JSON.parse(localStorage.getItem('users')) || [];
+            existingUsers.push(data);
+            localStorage.setItem('users', JSON.stringify(existingUsers));
+            console.log("Form Submit Successfully!");
             setData({
                 name: "",
                 email: "",
@@ -90,6 +95,7 @@ function Form() {
                 city: "",
                 hobbies: []
             })
+            navigate('/userlist')
         }
         else {
             console.log('Please Fill All Fields ')

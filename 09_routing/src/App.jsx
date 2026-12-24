@@ -1,17 +1,16 @@
 import React from "react";
 import Form from './componants/Form.jsx'
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Home from "./componants/Home.jsx";
-import About from "./componants/About.jsx";
-
+import UserList from "./componants/UserList.jsx";
+import Deleteuser from "./componants/Deleteuser.jsx";
 function App() {
   return (
     <>
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Form />} />
-          <Route path="/home" element={<Home />} />
-          <Route path="/about" element={<About />} />
+          <Route path="/userlist" element={<UserList />} />
+          <Route path="/delete/:id" element={<Deleteuser />} />
         </Routes>
       </BrowserRouter>
 
