@@ -19,31 +19,41 @@ function UserList() {
             <table className="table table-bordered" border='2'>
 
                 <thead>
-                    <th>No</th>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Number</th>
-                    <th>gender</th>
-                    <th>City</th>
-                    <th>Hobbies</th>
+                    <tr>
+                        <th>No</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Number</th>
+                        <th>gender</th>
+                        <th>City</th>
+                        <th>Hobbies</th>
+                        <th>Action</th>
+                    </tr>
                 </thead>
+                <tbody>
 
-                {
-                    users.map((u, index) => {
-                        return (
-                            <tr>
-                                <td>{index}</td>
-                                <td>{u.name}</td>
-                                <td>{u.email}</td>
-                                <td>{u.number}</td>
-                                <td>{u.gender}</td>
-                                <td>{u.city}</td>
-                                <td>{u.hobbies}</td>
-                                <td><button className="btn btn-danger m-2" onClick={()=>{navigate(`/delete/${index}`)}}>Delete</button></td>
-                            </tr>
-                        )
-                    })
-                }
+
+
+                    {
+                        users.map((u, index) => {
+                            return (
+                                <tr key={index}>
+                                    <td>{index}</td>
+                                    <td>{u.name}</td>
+                                    <td>{u.email}</td>
+                                    <td>{u.number}</td>
+                                    <td>{u.gender}</td>
+                                    <td>{u.city}</td>
+                                    <td>{u.hobbies}</td>
+                                    <td>
+                                        <button className="btn btn-success  m-2" onClick={() => { navigate(`/update/${u?.ID}`) }}>Update</button>
+                                        <button className="btn btn-danger m-2" onClick={() => { navigate(`/delete/${u?.ID}`) }}>Delete</button>
+                                    </td>
+                                </tr>
+                            )
+                        })
+                    }
+                </tbody>
 
             </table>
 

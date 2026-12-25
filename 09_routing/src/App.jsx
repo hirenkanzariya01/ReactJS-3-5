@@ -11,6 +11,7 @@ function App() {
           <Route path="/" element={<Form />} />
           <Route path="/userlist" element={<UserList />} />
           <Route path="/delete/:id" element={<Deleteuser />} />
+          <Route path="/update/:id" element={<Form />} />
         </Routes>
       </BrowserRouter>
 

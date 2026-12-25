@@ -8,7 +8,7 @@ function Deleteuser() {
 
     useEffect(() => {
         let data = JSON.parse(localStorage.getItem('users'))
-        let new_data = data.filter((e, index) => { return id.id != index })
+        let new_data = data.filter((e) => { return id.id != e.ID })
         localStorage.setItem('users', JSON.stringify(new_data))
         navigate('/userlist')
     }, [navigate, id])

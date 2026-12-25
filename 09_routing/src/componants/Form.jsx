@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 
 
 function Form() {
@@ -8,6 +8,8 @@ function Form() {
     let city_list = ["Rajkot", "Bhavnagar", "surat", 'Bhuj']
 
     let navigate = useNavigate()
+    let { id } = useParams()
+
 
     const [data, setData] = useState({
         name: "",
@@ -20,6 +22,8 @@ function Form() {
     })
 
     const [error, setError] = useState()
+    const [users, setUsers] = useState([])
+
 
     const validate = () => {
         let err = {}
@@ -81,11 +85,28 @@ function Form() {
     const handleSubmit = (e) => {
         e.preventDefault()
         if (validate()) {
-            console.log("data=--", data)
-            let existingUsers = JSON.parse(localStorage.getItem('users')) || [];
-            existingUsers.push(data);
-            localStorage.setItem('users', JSON.stringify(existingUsers));
+
+            let new_data = { ...data, ID: Date.now() }
+
+            if (id != null) {
+                // update
+                let existingUsers = JSON.parse(localStorage.getItem('users')) || [];
+                let update_record = existingUsers.filter((e) => e.ID == id)
+                let a = existingUsers.map((e) => { return e.ID == id })
+                console.log("----", existingUsers[a])
+            }
+
+            else {
+                // add 
+                let existingUsers = JSON.parse(localStorage.getItem('users')) || [];
+                existingUsers.push(new_data);
+                localStorage.setItem('users', JSON.stringify(existingUsers));
+            }
+
             console.log("Form Submit Successfully!");
+
+
+
             setData({
                 name: "",
                 email: "",
@@ -104,6 +125,17 @@ function Form() {
 
 
 
+    useEffect(() => {
+        console.log('ID', id)
+        let all_records = JSON.parse(localStorage.getItem('users'))
+        setUsers(all_records)
+
+        let update_record = all_records.filter((e) => e.ID == id)
+        console.log('Updated Record :- ', update_record[0])
+        setData(update_record[0])
+    }, [id])
+
+
     return (
         <>
 
@@ -116,34 +148,34 @@ function Form() {
                         <form onSubmit={handleSubmit}>
                             <div className="name pt-3">
                                 <label htmlFor="" className="form-label">Name</label>
-                                <input type="text" name="name" id="" className="form-control" placeholder="Enter Name" onChange={(e) => handleChange(e)} value={data.name} />
+                                <input type="text" name="name" id="" className="form-control" placeholder="Enter Name" onChange={(e) => handleChange(e)} value={data?.name} />
                                 <small className="text-danger ps-2">{error?.name} </small>
                             </div>
 
                             <div className="email pt-3  ">
                                 <label htmlFor="" className="form-label">Email </label>
-                                <input type="text" name="email" id="" className="form-control" placeholder="Enter Email" onChange={(e) => handleChange(e)} value={data.email} />
+                                <input type="text" name="email" id="" className="form-control" placeholder="Enter Email" onChange={(e) => handleChange(e)} value={data?.email} />
                                 <small className="text-danger ps-2">{error?.email} </small>
                             </div>
 
                             <div className="Password pt-3">
                                 <label htmlFor="" className="form-label">Password</label>
-                                <input type="password" name="password" id="" className="form-control" placeholder="Enter Password" onChange={(e) => handleChange(e)} value={data.password} />
+                                <input type="password" name="password" id="" className="form-control" placeholder="Enter Password" onChange={(e) => handleChange(e)} value={data?.password} />
                                 <small className="text-danger ps-2">{error?.password} </small>
                             </div>
 
                             <div className="Number pt-3">
                                 <label htmlFor="" className="form-label">Number </label>
-                                <input type="text" name="number" id="" className="form-control" placeholder="Enter Number" onChange={(e) => handleChange(e)} value={data.number} />
+                                <input type="text" name="number" id="" className="form-control" placeholder="Enter Number" onChange={(e) => handleChange(e)} value={data?.number} />
                                 <small className="text-danger ps-2">{error?.number} </small>
                             </div>
                             <div className="Gender pt-3">
                                 <label className="form-label">Gender </label><br></br >
                                 <div className="ps-4">
-                                    <input type="radio" name="gender" id="male" className="me-2 form-check-input" onChange={(e) => handleChange(e)} value="male" checked={data.gender == "male"} />
+                                    <input type="radio" name="gender" id="male" className="me-2 form-check-input" onChange={(e) => handleChange(e)} value="male" checked={data?.gender == "male"} />
                                     <label htmlFor="male" className="form-label">Male </label>
                                     <br></br>
-                                    <input type="radio" name="gender" id="female" className="me-2 form-check-input" onChange={(e) => handleChange(e)} value="female" checked={data.gender == "female"} />
+                                    <input type="radio" name="gender" id="female" className="me-2 form-check-input" onChange={(e) => handleChange(e)} value="female" checked={data?.gender == "female"} />
                                     <label htmlFor="female" className="form-label" >Female </label>
                                     <small className="text-danger ps-2">{error?.gender} </small>
 
@@ -156,7 +188,7 @@ function Form() {
                                     hobbits_list.map((h) => {
                                         return (
                                             <div className="ps-4" key={h} >
-                                                <input type="checkbox" className="form-check-input me-2" value={h} onChange={(e) => handleCheckbox(e)} checked={data.hobbies.includes(h)} />
+                                                <input type="checkbox" className="form-check-input me-2" value={h} onChange={(e) => handleCheckbox(e)} checked={data?.hobbies?.includes(h)} />
                                                 <label>{h}</label><br></br>
                                             </div>
                                         )
@@ -167,7 +199,7 @@ function Form() {
                             </div>
 
                             <div className="mt-3">
-                                <select name="city" id="" className="form-select" onChange={(e) => handleChange(e)} value={data.city}>
+                                <select name="city" id="" className="form-select" onChange={(e) => handleChange(e)} value={data?.city}>
                                     {
                                         city_list.map((c) => {
                                             return (
@@ -180,7 +212,7 @@ function Form() {
 
                             </div>
                             <div className="mt-3">
-                                <button type="submit" className="btn btn-primary w-100 ">Submit</button>
+                                <button type="submit" className="btn btn-primary w-100 ">{id ? 'Update' : 'Submit'}</button>
                             </div>
                         </form>
                     </div>
