@@ -31,9 +31,7 @@ function UserList() {
                     </tr>
                 </thead>
                 <tbody>
-
-
-
+                    
                     {
                         users.map((u, index) => {
                             return (

@@ -91,9 +91,13 @@ function Form() {
             if (id != null) {
                 // update
                 let existingUsers = JSON.parse(localStorage.getItem('users')) || [];
-                let update_record = existingUsers.filter((e) => e.ID == id)
-                let a = existingUsers.map((e) => { return e.ID == id })
-                console.log("----", existingUsers[a])
+                let a = existingUsers.map((e) => {
+                    if (e.ID == id) {
+                        return data
+                    }
+                    return e
+                })
+                localStorage.setItem('users', JSON.stringify(a))
             }
 
             else {
@@ -127,12 +131,12 @@ function Form() {
 
     useEffect(() => {
         console.log('ID', id)
-        let all_records = JSON.parse(localStorage.getItem('users'))
-        setUsers(all_records)
-
-        let update_record = all_records.filter((e) => e.ID == id)
-        console.log('Updated Record :- ', update_record[0])
-        setData(update_record[0])
+        if (id) {
+            let all_records = JSON.parse(localStorage.getItem('users'))
+            setUsers(all_records)
+            let update_record = all_records.filter((e) => e.ID == id)
+            setData(update_record[0])
+        }
     }, [id])
 
 
