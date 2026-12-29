@@ -11,7 +11,7 @@ function UserList() {
     let record_par_page = 3
     const [currentPage, setCurrentPage] = useState(1)
     let total_record = users.length
-
+    let total_page = Math.ceil(total_record / record_par_page)
     let end_index = currentPage * record_par_page
     let start_index = end_index - record_par_page
 
@@ -24,13 +24,12 @@ function UserList() {
         setUsers(searchData)
         setSearch('')
     }
+
     const handleReset = () => {
         let data = JSON.parse(localStorage.getItem('users')) || []
         setUsers(data)
 
     }
-
-
 
     const handleSort = (e) => {
         setSort(e.target.value)
@@ -43,11 +42,15 @@ function UserList() {
             }
         })
     }
+    
 
-    useEffect(() => {
-        setUsers(users.slice(start_index, end_index))
-        console.log('---')
-    }, [currentPage])
+    let paginationData = users.slice(start_index, end_index)
+
+    let btn = []
+    for (let i = 1; i <= total_page; i++) {
+        btn.push(i)
+    }
+    console.log(btn)
 
     useEffect(() => {
         let data = JSON.parse(localStorage.getItem('users')) || []
@@ -87,10 +90,10 @@ function UserList() {
                 <tbody>
 
                     {
-                        users.map((u, index) => {
+                        paginationData.map((u, index) => {
                             return (
                                 <tr key={index}>
-                                    <td>{index}</td>
+                                    <td>{start_index + index + 1}</td>
                                     <td>{u.name}</td>
                                     <td>{u.email}</td>
                                     <td>{u.number}</td>
@@ -111,12 +114,18 @@ function UserList() {
             </table>
 
             <nav aria-label="Page navigation example">
-                <ul class="pagination">
-                    <li class="page-item"><a class="page-link" href="#" onClick={() => setCurrentPage(currentPage - 1)}>Previous</a></li>
-                    <li class="page-item"><a class="page-link" href="#">1</a></li>
-                    <li class="page-item"><a class="page-link" href="#">2</a></li>
-                    <li class="page-item"><a class="page-link" href="#">3</a></li>
-                    <li class="page-item"><a class="page-link" href="#" onClick={() => setCurrentPage(currentPage + 1)}>Next</a></li>
+                <ul className="pagination">
+                    <li className="page-item"><button className="page-link" href="#" onClick={() => setCurrentPage(currentPage - 1)} disabled={currentPage == 1}>Previous</button></li>
+
+
+                    {btn.map((e) => {
+                        return (
+
+                            <li className="page-item" key={e}><a className="page-link" href="#" onClick={() => setCurrentPage(e)} >{e}</a></li>
+                        )
+                    })}
+
+                    <li className="page-item"><button className="page-link" href="#" onClick={() => setCurrentPage(currentPage + 1)} disabled={currentPage == total_page}>Next</button></li>
                 </ul>
             </nav>
 
