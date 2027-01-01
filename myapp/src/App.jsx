@@ -1,9 +1,12 @@
 import React from "react";
 import Form from './components/Form.jsx'
-function App(){
-  return(
+import Nav from "./Nav.jsx";
+function App() {
+
+  return (
     <>
-      <Form />
+  <Nav />
+     
     </>
   )
 }
